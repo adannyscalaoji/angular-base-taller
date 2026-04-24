@@ -14,7 +14,7 @@
 Al finalizar este taller el estudiante estará en capacidad de:
 
 1. Explicar con sus propias palabras qué es la **interpolación de cadenas (String Interpolation)** y en qué se diferencia del **Data Binding**.
-2. Identificar y usar los **cuatro tipos de Data Binding** que ofrece Angular: *Interpolation*, *Property Binding*, *Event Binding* y *Two-Way Binding*.
+2. Identificar y usar los **cuatro tipos de Data Binding** que ofrece Angular: _Interpolation_, _Property Binding_, _Event Binding_ y _Two-Way Binding_.
 3. Integrar **signals** de Angular 21 en plantillas para lograr reactividad.
 4. Aplicar estos conceptos en un proyecto real, versionarlo con **Git** y realizar una contribución mediante **Fork + Pull Request**.
 
@@ -22,7 +22,7 @@ Al finalizar este taller el estudiante estará en capacidad de:
 
 ## 🧠 1. Marco conceptual
 
-### 1.1 ¿Qué es *Data Binding*?
+### 1.1 ¿Qué es _Data Binding_?
 
 **Data Binding** (enlace de datos) es el mecanismo mediante el cual Angular **sincroniza los datos** entre la **clase del componente** (TypeScript) y su **plantilla** (HTML).
 
@@ -36,14 +36,15 @@ Con Angular, la plantilla **se actualiza sola** cuando los datos cambian. Esa "m
 
 Angular define **4 tipos de Data Binding** según la **dirección del flujo de datos**:
 
-| Tipo                     | Sintaxis                     | Dirección                         | Ejemplo                        |
-| ------------------------ | ---------------------------- | --------------------------------- | ------------------------------ |
-| **Interpolation**        | `{{ expresion }}`            | Componente → Vista (solo texto)   | `<h1>{{ titulo }}</h1>`        |
-| **Property Binding**     | `[propiedad]="expresion"`    | Componente → Vista (propiedades)  | `<img [src]="urlImagen">`      |
-| **Event Binding**        | `(evento)="manejador()"`     | Vista → Componente                | `<button (click)="saludar()">` |
-| **Two-Way Binding**      | `[(ngModel)]="variable"`     | Componente ⇄ Vista (bidireccional)| `<input [(ngModel)]="nombre">` |
+| Tipo                 | Sintaxis                  | Dirección                          | Ejemplo                        |
+| -------------------- | ------------------------- | ---------------------------------- | ------------------------------ |
+| **Interpolation**    | `{{ expresion }}`         | Componente → Vista (solo texto)    | `<h1>{{ titulo }}</h1>`        |
+| **Property Binding** | `[propiedad]="expresion"` | Componente → Vista (propiedades)   | `<img [src]="urlImagen">`      |
+| **Event Binding**    | `(evento)="manejador()"`  | Vista → Componente                 | `<button (click)="saludar()">` |
+| **Two-Way Binding**  | `[(ngModel)]="variable"`  | Componente ⇄ Vista (bidireccional) | `<input [(ngModel)]="nombre">` |
 
 > 💡 **Regla nemotécnica de los corchetes:**
+>
 > - `[ ]` → **entra** dato al elemento (propiedad).
 > - `( )` → **sale** evento del elemento.
 > - `[( )]` → **"caja de banana"**, entra y sale (bidireccional).
@@ -52,7 +53,7 @@ Angular define **4 tipos de Data Binding** según la **dirección del flujo de d
 
 ### 1.2 String Interpolation en detalle
 
-La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (llamadas *mustaches* o *handlebars*) para incrustar el valor de una expresión de TypeScript dentro del HTML **como texto**.
+La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (llamadas _mustaches_ o _handlebars_) para incrustar el valor de una expresión de TypeScript dentro del HTML **como texto**.
 
 **Sintaxis general:**
 
@@ -63,16 +64,18 @@ La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (l
 **¿Qué puede ir dentro de `{{ }}`?**
 
 ✅ **SÍ se permite:**
+
 - Variables del componente: `{{ nombre }}`
 - Propiedades/objetos: `{{ usuario.email }}`
 - Llamadas a funciones puras: `{{ calcularTotal() }}`
-- Llamadas a signals: `{{ contador() }}` ← *Angular 21 style*
+- Llamadas a signals: `{{ contador() }}` ← _Angular 21 style_
 - Operaciones simples: `{{ precio * cantidad }}`
 - Operador ternario: `{{ edad >= 18 ? 'Mayor' : 'Menor' }}`
 - Concatenación: `{{ 'Hola, ' + nombre }}`
 - Template literals: `{{ \`Hola ${nombre}\` }}`
 
 ❌ **NO se permite:**
+
 - Asignaciones: `{{ x = 5 }}` 🚫
 - Operadores `++` / `--`: `{{ contador++ }}` 🚫
 - `new`, `typeof`, `instanceof` 🚫
@@ -98,8 +101,8 @@ La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (l
 Enlaza una **propiedad del DOM** (no un atributo HTML) con una expresión del componente.
 
 ```html
-<img [src]="urlFoto" [alt]="descripcion">
-<input [value]="nombreInicial" [disabled]="bloqueado">
+<img [src]="urlFoto" [alt]="descripcion" />
+<input [value]="nombreInicial" [disabled]="bloqueado" />
 <div [class.activo]="estaActivo">...</div>
 <div [style.color]="colorTexto">...</div>
 ```
@@ -114,7 +117,7 @@ Escucha un **evento del DOM** (o uno personalizado) y ejecuta un método del com
 
 ```html
 <button (click)="incrementar()">+1</button>
-<input (input)="onInput($event)">
+<input (input)="onInput($event)" />
 <form (submit)="guardar($event)">...</form>
 ```
 
@@ -127,14 +130,14 @@ La variable especial **`$event`** contiene el objeto del evento nativo del naveg
 Combina property binding y event binding en **una sola sintaxis**. Se usa típicamente con inputs de formularios.
 
 ```html
-<input [(ngModel)]="nombre">
+<input [(ngModel)]="nombre" />
 <p>Hola, {{ nombre }}</p>
 ```
 
 Equivale a:
 
 ```html
-<input [value]="nombre" (input)="nombre = $event.target.value">
+<input [value]="nombre" (input)="nombre = $event.target.value" />
 ```
 
 > ⚠️ **Requisito:** Para usar `ngModel` debes **importar `FormsModule`** en el componente standalone (lo veremos en el Paso 5).
@@ -230,7 +233,7 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('Taller Data Binding');
@@ -271,14 +274,13 @@ protected readonly deshabilitado = signal(true);
 En la plantilla:
 
 ```html
-<img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120">
+<img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120" />
 
 <button [disabled]="deshabilitado()">
   Este botón está {{ deshabilitado() ? 'bloqueado' : 'activo' }}
 </button>
 
-<div [style.color]="deshabilitado() ? 'gray' : 'green'"
-     [class.activo]="!deshabilitado()">
+<div [style.color]="deshabilitado() ? 'gray' : 'green'" [class.activo]="!deshabilitado()">
   Estado visual dinámico
 </div>
 ```
@@ -342,7 +344,7 @@ import { FormsModule } from '@angular/forms'; // 👈 AÑADIR
   selector: 'app-root',
   imports: [RouterOutlet, FormsModule], // 👈 AÑADIR AQUÍ
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
   // ... lo anterior
@@ -357,7 +359,7 @@ export class App {
   <h2>Two-Way Binding</h2>
   <label>
     Escribe tu nombre:
-    <input type="text" [(ngModel)]="nombreUsuario" name="nombre">
+    <input type="text" [(ngModel)]="nombreUsuario" name="nombre" />
   </label>
   <p>Hola, <strong>{{ nombreUsuario || '(escribe algo...)' }}</strong></p>
 </section>
@@ -408,15 +410,15 @@ Vas a construir una **"Ficha Interactiva del Estudiante Unipaz"** dentro de este
 
 La ficha debe contener un formulario con los siguientes campos enlazados con `[(ngModel)]`:
 
-| Campo              | Tipo de input            | Variable sugerida     |
-| ------------------ | ------------------------ | --------------------- |
-| Nombre completo    | `text`                   | `nombre`              |
-| Código estudiantil | `number`                 | `codigo`              |
-| Programa académico | `select` (PBC, Ing. Sistemas, Ing. Ambiental, Derecho) | `programa` |
-| Semestre (1-10)    | `range` o `number`       | `semestre`            |
-| Correo             | `email`                  | `correo`              |
-| ¿Beca Icetex?      | `checkbox`               | `tieneBeca`           |
-| Color favorito     | `color`                  | `colorFavorito`       |
+| Campo              | Tipo de input                                          | Variable sugerida |
+| ------------------ | ------------------------------------------------------ | ----------------- |
+| Nombre completo    | `text`                                                 | `nombre`          |
+| Código estudiantil | `number`                                               | `codigo`          |
+| Programa académico | `select` (PBC, Ing. Sistemas, Ing. Ambiental, Derecho) | `programa`        |
+| Semestre (1-10)    | `range` o `number`                                     | `semestre`        |
+| Correo             | `email`                                                | `correo`          |
+| ¿Beca Icetex?      | `checkbox`                                             | `tieneBeca`       |
+| Color favorito     | `color`                                                | `colorFavorito`   |
 
 Y debe mostrar en tiempo real (sección **"Vista Previa"**):
 
@@ -507,13 +509,16 @@ git push origin taller-01/<tu-codigo>-<tu-apellido>
    Taller 01 - <Tu Nombre Completo> - <Código>
    ```
 5. Descripción del PR (plantilla mínima):
+
    ```markdown
    ## Estudiante
+
    - Nombre: ...
    - Código: ...
    - Programa: ...
 
    ## ¿Qué implementé?
+
    - [x] String Interpolation (ejemplos: ...)
    - [x] Property Binding (ejemplos: ...)
    - [x] Event Binding (ejemplos: ...)
@@ -521,11 +526,14 @@ git push origin taller-01/<tu-codigo>-<tu-apellido>
    - [ ] Bonus (si aplica)
 
    ## Capturas de pantalla
+
    (arrastra aquí 1-2 imágenes de la app corriendo)
 
    ## Dificultades encontradas
+
    ...
    ```
+
 6. Clic en **"Create pull request"**.
 
 ### Paso 6 — Esperar revisión
@@ -536,16 +544,16 @@ El docente revisará tu PR. Si hay comentarios, responde en la misma conversaci�
 
 ## ✅ 6. Criterios de evaluación
 
-| Criterio                                                    | Peso |
-| ----------------------------------------------------------- | :--: |
-| Uso correcto de **String Interpolation**                    | 15%  |
-| Uso correcto de **Property Binding** (al menos 3 ejemplos)  | 15%  |
-| Uso correcto de **Event Binding** (al menos 3 ejemplos)     | 15%  |
-| Uso correcto de **Two-Way Binding** con `FormsModule`       | 15%  |
-| Uso de **signals** (Angular 21)                             | 10%  |
-| Organización del código y componente `ficha-estudiante`     | 10%  |
+| Criterio                                                            | Peso |
+| ------------------------------------------------------------------- | :--: |
+| Uso correcto de **String Interpolation**                            | 15%  |
+| Uso correcto de **Property Binding** (al menos 3 ejemplos)          | 15%  |
+| Uso correcto de **Event Binding** (al menos 3 ejemplos)             | 15%  |
+| Uso correcto de **Two-Way Binding** con `FormsModule`               | 15%  |
+| Uso de **signals** (Angular 21)                                     | 10%  |
+| Organización del código y componente `ficha-estudiante`             | 10%  |
 | Commit(s) claros, rama bien nombrada y **PR abierto correctamente** | 15%  |
-| Bonus (validaciones, `@if`, estilos)                        | +5%  |
+| Bonus (validaciones, `@if`, estilos)                                | +5%  |
 
 **Nota mínima aprobatoria: 3.0 / 5.0**
 **Fecha límite de entrega (PR abierto):** _a definir por el docente_.
@@ -565,7 +573,7 @@ El docente revisará tu PR. Si hay comentarios, responde en la misma conversaci�
 ## 🤝 8. Reglas del juego
 
 - ❌ **Está prohibido** copiar código de otro compañero. Usar IA está permitido **solo como herramienta de consulta**, no para generar la entrega completa.
-- ✅ Si te bloqueas, abre un *issue* en el repositorio original con tu pregunta — así se resuelve para todos.
+- ✅ Si te bloqueas, abre un _issue_ en el repositorio original con tu pregunta — así se resuelve para todos.
 - ✅ Pregunta, explora, rompe el código y vuelve a construirlo. **Así se aprende Angular.**
 
 ---

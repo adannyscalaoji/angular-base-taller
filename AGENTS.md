@@ -18,17 +18,17 @@ Comprueba `package.json` y `angular.json` si necesitas versiones exactas o nombr
 
 ## Estructura relevante
 
-| Ruta | Rol |
-|------|-----|
-| `src/main.ts` | Bootstrap standalone: `bootstrapApplication(App, appConfig)`. |
-| `src/app/app.ts` | Componente raíz (`selector: 'app-root'`), `imports: [RouterOutlet]`, `title` como **signal**. |
-| `src/app/app.html` | Plantilla principal (contenido placeholder de Angular + `<router-outlet />`). |
-| `src/app/app.config.ts` | `ApplicationConfig`: `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)`. |
-| `src/app/app.routes.ts` | Exporta `routes: Routes` (actualmente **array vacío**). |
-| `src/app/app.spec.ts` | Pruebas del componente `App` con `TestBed`. |
-| `src/styles.css` | Estilos globales. |
-| `angular.json` | Proyecto `angular-base`, builder `@angular/build:application`, assets desde `public/`. |
-| `tsconfig.json` / `tsconfig.app.json` | TypeScript estricto + `strictTemplates` en compilador de Angular. |
+| Ruta                                  | Rol                                                                                           |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `src/main.ts`                         | Bootstrap standalone: `bootstrapApplication(App, appConfig)`.                                 |
+| `src/app/app.ts`                      | Componente raíz (`selector: 'app-root'`), `imports: [RouterOutlet]`, `title` como **signal**. |
+| `src/app/app.html`                    | Plantilla principal (contenido placeholder de Angular + `<router-outlet />`).                 |
+| `src/app/app.config.ts`               | `ApplicationConfig`: `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)`.         |
+| `src/app/app.routes.ts`               | Exporta `routes: Routes` (actualmente **array vacío**).                                       |
+| `src/app/app.spec.ts`                 | Pruebas del componente `App` con `TestBed`.                                                   |
+| `src/styles.css`                      | Estilos globales.                                                                             |
+| `angular.json`                        | Proyecto `angular-base`, builder `@angular/build:application`, assets desde `public/`.        |
+| `tsconfig.json` / `tsconfig.app.json` | TypeScript estricto + `strictTemplates` en compilador de Angular.                             |
 
 **Convención de prefijo**: `app` (definido en `angular.json`).
 

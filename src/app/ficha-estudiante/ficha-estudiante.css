@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.pagina {
+  min-height: 100vh;
+  padding: 30px;
+  transition: background 0.4s ease;
+}
+
+.contenedor-principal {
+  display: flex;
+  gap: 20px;
+}
+
+.formulario,
+.panel {
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.formulario {
+  width: 50%;
+}
+
+.panel {
+  width: 35%;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.fila {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.muestra-color {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.botones button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.botones button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.botones button:last-child {
+  background: #6b7280;
+  color: white;
+}
+
+.botones button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.semestre-avanzado {
+  border: 2px solid #22c55e;
+}
+
+.panel p {
+  margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+  .contenedor-principal {
+    flex-direction: column;
+  }
+
+  .formulario,
+  .panel {
+    width: 100%;
+  }
+}

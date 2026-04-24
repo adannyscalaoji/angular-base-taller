@@ -1,0 +1,80 @@
+<div class="pagina" [style.background]="'linear-gradient(135deg, ' + estudiante.colorFavorito + ', #020617)'">
+  <div class="contenedor-principal">
+
+    <div class="formulario" [class.semestre-avanzado]="estudiante.semestre >= 7">
+      <h1>Ficha Estudiante</h1>
+
+      @if (estudiante.nombre.trim() !== '' && estudiante.programa.trim() !== '') {
+      <p class="saludo">
+        Hola, {{ estudiante.nombre }}, estudiante de {{ estudiante.programa }} — Unipaz
+      </p>
+      }
+
+      <p>Estado: {{ estado() }}</p>
+      <p>Veces guardado: {{ contadorGuardados() }}</p>
+
+      <form>
+        <label>Nombre</label>
+        <input type="text" name="nombre" [(ngModel)]="estudiante.nombre">
+
+        <label>Código</label>
+        <input type="number" name="codigo" [(ngModel)]="estudiante.codigo">
+
+        <label>Programa</label>
+        <select name="programa" [(ngModel)]="estudiante.programa">
+          <option value="">Selecciona</option>
+          <option>PBC</option>
+          <option>Ing. Sistemas</option>
+          <option>Ing. Ambiental</option>
+          <option>Derecho</option>
+        </select>
+
+        <label>Semestre</label>
+        <input type="number" name="semestre" [(ngModel)]="estudiante.semestre" min="1" max="10"
+          (input)="validarSemestre()">
+
+        <label>Correo</label>
+        <input type="email" name="correo" [(ngModel)]="estudiante.correo">
+
+        <p>
+          Correo institucional: {{ correoValido() ? '✓' : '✗' }}
+        </p>
+
+        <div class="fila">
+          <label>Tiene beca</label>
+          <input type="checkbox" name="tieneBeca" [(ngModel)]="estudiante.tieneBeca">
+        </div>
+
+        <div class="fila">
+          <label>Color favorito</label>
+          <input type="color" name="colorFavorito" [(ngModel)]="estudiante.colorFavorito">
+        </div>
+
+        <div class="muestra-color" [style.backgroundColor]="estudiante.colorFavorito">
+          Color seleccionado
+        </div>
+
+        <div class="botones">
+          <button type="button" (click)="guardar()" [disabled]="!puedeGuardar()">
+            Guardar
+          </button>
+
+          <button type="button" (click)="limpiar()">Limpiar</button>
+        </div>
+      </form>
+    </div>
+
+    @if (estudiante.nombre.trim() !== '') {
+    <div class="panel">
+      <h2>Vista previa</h2>
+      <p><strong>Nombre:</strong> {{ estudiante.nombre }}</p>
+      <p><strong>Código:</strong> {{ estudiante.codigo || '-' }}</p>
+      <p><strong>Programa:</strong> {{ estudiante.programa || '-' }}</p>
+      <p><strong>Semestre:</strong> {{ estudiante.semestre }}</p>
+      <p><strong>Correo:</strong> {{ estudiante.correo || '-' }}</p>
+      <p><strong>Beca:</strong> {{ estudiante.tieneBeca ? 'Sí' : 'No' }}</p>
+    </div>
+    }
+
+  </div>
+</div>
